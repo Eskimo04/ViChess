@@ -1,0 +1,61 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.keystore
+*.apk
+*.aab
+*.ipa
+/out/
+/build/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local tool settings
+.claude/
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+# Stockfish network, fetched by `npm run fetch-nnue` (~95 MB)
+modules/vichess-stockfish/nnue-assets/
+*.nnue
+*.nnue.part
+
+# native build outputs of the local module
+modules/vichess-stockfish/android/build/
+modules/vichess-stockfish/android/.cxx/

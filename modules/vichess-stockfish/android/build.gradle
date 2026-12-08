@@ -1,0 +1,64 @@
+import org.apache.tools.ant.taskdefs.condition.Os
+
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+String toPlatformIndependentPath(File path) {
+  def result = path.toString()
+  if (Os.isFamily(Os.FAMILY_WINDOWS)) {
+    result = result.replace(File.separatorChar, '/' as char)
+  }
+  return result
+}
+
+def reactNativeArchitectures() {
+  def value = project.getProperties().get("reactNativeArchitectures")
+  return value ? value.split(",") : ["armeabi-v7a", "x86", "x86_64", "arm64-v8a"]
+}
+
+def NATIVE_ROOT = new File("${projectDir}/..")
+def NNUE_ASSETS_DIR = new File("${projectDir}/../nnue-assets")
+
+group = 'com.vichess'
+version = '1.0.0'
+
+expoModule {
+  v2 true
+}
+
+android {
+  namespace "expo.modules.vichessstockfish"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+
+    externalNativeBuild {
+      cmake {
+        abiFilters (*reactNativeArchitectures())
+        arguments "-DANDROID_STL=c++_shared",
+          "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
+          "-DVICHESS_NATIVE_ROOT=${toPlatformIndependentPath(NATIVE_ROOT)}"
+      }
+    }
+  }
+  externalNativeBuild {
+    cmake {
+      path "CMakeLists.txt"
+    }
+  }
+  // The NNUE network (~95 MB) is packaged as an asset and copied to the app's
+  // private files directory on first use, because Stockfish needs a real file.
+  sourceSets {
+    main {
+      assets.srcDirs += [NNUE_ASSETS_DIR]
+    }
+  }
+  packagingOptions {
+    // React Native already ships libc++_shared.so.
+    excludes += [
+      "**/libc++_shared.so",
+    ]
+  }
+}

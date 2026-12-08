@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "podspecPath": "ViChessStockfish.podspec",
+    "modules": ["ViChessStockfishModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.vichessstockfish.ViChessStockfishModule"]
+  }
+}
